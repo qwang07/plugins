@@ -38,7 +38,6 @@ MANIFEST_CANDIDATES = [
     ".codex-plugin/plugin.json",
     ".claude-plugin/plugin.json",
     "plugin.json",
-    ".retinue-plugin/plugin.json",
 ]
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 GITHUB_URL_RE = re.compile(r"^https://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$")
