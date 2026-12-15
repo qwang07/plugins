@@ -141,6 +141,32 @@
         "installation": "AVAILABLE"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "sky-cu",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qwang07/sky-cu.git",
+        "path": "plugins/sky-cu",
+        "ref": "plugin"
+      },
+      "description": "Local-first macOS Codex Sky Computer Use bridge over MCP — fail-closed per-app policy intersection, 11 structured tools (including restricted batch), in-memory native screenshots, ownership-verified release cleanup, and redacted audit logging.",
+      "homepage": "https://github.com/qwang07/sky-cu#readme",
+      "repository": "https://github.com/qwang07/sky-cu",
+      "license": "MIT",
+      "keywords": [
+        "macos",
+        "computer-use",
+        "sky",
+        "codex",
+        "mcp",
+        "gui-automation",
+        "accessibility"
+      ],
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

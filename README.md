@@ -14,6 +14,7 @@ A plugin marketplace for [Claude Code](https://claude.com/claude-code) and [Code
 /plugin install codegraph@qwang07
 /plugin install sealos@qwang07
 /plugin install memdex@qwang07
+/plugin install sky-cu@qwang07
 ```
 
 ### Codex
@@ -26,6 +27,7 @@ codex plugin add milestone@qwang07
 codex plugin add codegraph@qwang07
 codex plugin add sealos@qwang07
 codex plugin add memdex@qwang07
+codex plugin add sky-cu@qwang07
 ```
 
 Or run `/plugins` in the Codex CLI and install from the browser.
@@ -58,6 +60,13 @@ git clone --branch plugin --single-branch https://github.com/qwang07/memdex.git 
 ln -s "$(pwd)/memdex-release/plugins/memdex" ~/.gemini/config/plugins/memdex
 ```
 
+For Sky CU, clone the `plugin` branch and copy or symlink `plugins/sky-cu` into `~/.gemini/config/plugins/sky-cu`:
+
+```sh
+git clone --branch plugin --single-branch https://github.com/qwang07/sky-cu.git sky-cu-release
+ln -s "$(pwd)/sky-cu-release/plugins/sky-cu" ~/.gemini/config/plugins/sky-cu
+```
+
 ## Plugins
 
 | Plugin | What it does | Source |
@@ -68,6 +77,7 @@ ln -s "$(pwd)/memdex-release/plugins/memdex" ~/.gemini/config/plugins/memdex
 | `codegraph` | Local-first semantic code intelligence over MCP (`@colbymchenry/codegraph@latest`) plus CLI index/impact skill for Claude Code, Codex, Antigravity, and Gemini CLI | [plugins/codegraph](https://github.com/qwang07/plugins/tree/main/plugins/codegraph) |
 | `sealos` | Deploy and operate Sealos Cloud apps, managed databases, and S3-compatible object storage via interactive and Brain managed skills | [labring/sealos-skills](https://github.com/labring/sealos-skills/tree/main/plugins/sealos) |
 | `memdex` | Local-first cross-project conversation memory — SessionStart index, incremental Stop-hook sync, Chinese/English MCP recall, and manual Dream review | [qwang07/memdex](https://github.com/qwang07/memdex/tree/plugin/plugins/memdex) |
+| `sky-cu` | Local-first macOS Codex Sky Computer Use bridge over MCP — fail-closed per-app policy intersection, 11 structured tools (including restricted batch), in-memory native screenshots, ownership-verified release cleanup, and redacted audit logging | [qwang07/sky-cu](https://github.com/qwang07/sky-cu/tree/plugin/plugins/sky-cu) |
 
 ### Credentials
 
@@ -83,6 +93,8 @@ ln -s "$(pwd)/memdex-release/plugins/memdex" ~/.gemini/config/plugins/memdex
 `sealos` tracks [`labring/sealos-skills`](https://github.com/labring/sealos-skills) directly via `git-subdir` (`plugins/sealos`), using the upstream repository's own `plugin.json` version. Authentication uses `~/.sealos/kubeconfig` via the `use-sealos` sign-in flow.
 
 `memdex` needs no credentials; it requires Node.js 22.5+ (uses built-in `node:sqlite`). All hosts share one local store under `~/.memdex` (override with `MEMDEX_HOME`). The generated `plugin` branch bundles the CLI, MCP server, and hooks into `dist/memdex.mjs`, so no `npm install` is needed.
+
+`sky-cu` needs no credentials; it requires macOS, Node.js 22.5+, and a compatible local Codex CLI + Sky Computer Use runtime. All apps default to deny until explicitly authorized via `~/.config/sky-cu/policy.json` (`dist/sky-cu.mjs policy set <bundleId> read-only|interactive`). The generated `plugin` branch bundles the CLI and MCP server into `dist/sky-cu.mjs`, so no `npm install` is needed.
 
 ## Why two catalog files
 
