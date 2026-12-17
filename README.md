@@ -1,6 +1,6 @@
 # qwang07's plugins
 
-A plugin marketplace for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex). The catalog links to the plugin repositories. Milestone publishes its Claude Code, Codex and Antigravity bundles on its [`plugin` branch](https://github.com/qwang07/milestone-mod/tree/plugin/plugins/milestone).
+A plugin marketplace for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex). The catalog links to the plugin repositories.
 
 ## Install
 
@@ -10,7 +10,6 @@ A plugin marketplace for [Claude Code](https://claude.com/claude-code) and [Code
 /plugin marketplace add qwang07/plugins
 /plugin install wecom@qwang07
 /plugin install archify@qwang07
-/plugin install milestone@qwang07
 /plugin install codegraph@qwang07
 /plugin install sealos@qwang07
 /plugin install memdex@qwang07
@@ -23,7 +22,6 @@ A plugin marketplace for [Claude Code](https://claude.com/claude-code) and [Code
 codex plugin marketplace add qwang07/plugins
 codex plugin add wecom@qwang07
 codex plugin add archify@qwang07
-codex plugin add milestone@qwang07
 codex plugin add codegraph@qwang07
 codex plugin add sealos@qwang07
 codex plugin add memdex@qwang07
@@ -32,24 +30,7 @@ codex plugin add sky-cu@qwang07
 
 Or run `/plugins` in the Codex CLI and install from the browser.
 
-To refresh an existing Milestone installation, run:
-
-```sh
-codex plugin marketplace upgrade qwang07
-codex plugin add milestone@qwang07
-```
-
 ### Antigravity
-
-Clone the Milestone release branch.
-
-```sh
-git clone --branch plugin --single-branch https://github.com/qwang07/milestone-mod.git milestone-release
-```
-
-Copy `milestone-release/plugins/milestone/antigravity` to `~/.gemini/config/plugins/milestone`.
-Follow the [Milestone setup guide](https://github.com/qwang07/milestone-mod/blob/plugin/plugins/milestone/antigravity/README.md) to enable the panel.
-Run `git -C milestone-release pull --ff-only` to fetch updates, then replace the installed plugin directory with the updated bundle.
 
 For CodeGraph, copy or symlink `plugins/codegraph` from this repository to `~/.gemini/config/plugins/codegraph` (or for Gemini CLI, link/install `plugins/codegraph` via its `gemini-extension.json`).
 
@@ -73,7 +54,6 @@ ln -s "$(pwd)/sky-cu-release/plugins/sky-cu" ~/.gemini/config/plugins/sky-cu
 |---|---|---|
 | `wecom` | 79 WeCom (企业微信) tools, 8 resources, 3 prompts — Contact, Approval, Drive, Doc/Smartsheet/Form over MCP | [qwang07/wecom-mcp](https://github.com/qwang07/wecom-mcp) |
 | `archify` | Interactive architecture and workflow diagrams, sequence diagrams and source-backed explainers; upstream skill synced daily | [qwang07/archify](https://github.com/qwang07/archify/tree/plugin/plugins/archify) |
-| `milestone` | Project goals, deliverables, and live progress for Claude Code, Codex and Antigravity | [Milestone packages](https://github.com/qwang07/milestone-mod/tree/plugin/plugins/milestone) |
 | `codegraph` | Local-first semantic code intelligence over MCP (`@colbymchenry/codegraph@latest`) plus CLI index/impact skill for Claude Code, Codex, Antigravity, and Gemini CLI | [plugins/codegraph](https://github.com/qwang07/plugins/tree/main/plugins/codegraph) |
 | `sealos` | Deploy and operate Sealos Cloud apps, managed databases, and S3-compatible object storage via interactive and Brain managed skills | [labring/sealos-skills](https://github.com/labring/sealos-skills/tree/main/plugins/sealos) |
 | `memdex` | Local-first cross-project conversation memory — SessionStart index, incremental Stop-hook sync, Chinese/English MCP recall, and manual Dream review | [qwang07/memdex](https://github.com/qwang07/memdex/tree/plugin/plugins/memdex) |
@@ -105,9 +85,9 @@ Each client discovers a marketplace by scanning fixed paths, and their lists dif
 | Claude Code | `.claude-plugin/marketplace.json` | the only path it reads |
 | Codex | `.agents/plugins/marketplace.json` | ranks above `.claude-plugin/`, so Codex reads this one and never sees the other |
 
-Because Codex stops at the first match, its catalog has to carry the full plugin list on its own. Keep fields shared by Claude Code and Codex in sync. Milestone's two catalog entries point at different package folders of the same `plugin` branch (`plugins/milestone/claude` and `plugins/milestone/codex`); that is the only allowed difference in its `source`. `tests/catalog_sync.py` checks both against each other and against the table above.
+Because Codex stops at the first match, its catalog has to carry the full plugin list on its own. Keep fields shared by Claude Code and Codex in sync. `tests/catalog_sync.py` checks both against each other and against the table above.
 
-Each plugin's own `plugin.json` declares its version. Publish the Milestone packages to the `plugin` branch of `qwang07/milestone-mod` when releasing a new version.
+Each plugin's own `plugin.json` declares its version.
 
 ## License
 

@@ -29,7 +29,7 @@ SHARED = ["description", "homepage", "repository", "license", "keywords", "sourc
 DESC_MAY_DIFFER = {"wecom": "凭据获取方式按客户端不同（keychain 提示 vs 环境变量）"}
 # source 的**显式例外**：同一仓库、同一 ref 下按客户端发布不同的包目录。
 # 例外内仍须 source/url/ref 相同，只许 path 不同，且必须真的不同。
-SOURCE_PATH_MAY_DIFFER = {"milestone": "Claude Code 与 Codex 各有一个包（plugins/milestone/claude、plugins/milestone/codex）"}
+SOURCE_PATH_MAY_DIFFER = {}
 # 客户端专属字段：允许只出现在一侧
 ONLY_CLAUDE = {"displayName"}
 ONLY_CODEX = {"policy"}
